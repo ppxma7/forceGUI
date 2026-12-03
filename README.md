@@ -4,6 +4,8 @@
 [![Documentation](https://readthedocs.org/projects/forcegui/badge/?version=latest)](https://forcegui.readthedocs.io)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+[![Release](https://img.shields.io/github/v/release/ppxma7/forceGUI?include_prereleases)](https://github.com/ppxma7/forceGUI/releases)
+[![Issues](https://img.shields.io/github/issues/ppxma7/forceGUI)](https://github.com/ppxma7/forceGUI/issues)
 
 A MATLAB and Python App used for EMG force trace analysis. 
 
