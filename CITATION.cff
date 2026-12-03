@@ -20,6 +20,7 @@ authors:
 version: 0.1.5-alpha
 license: GPL-3.0-only
 repository-code: "https://github.com/ppxma7/forceGUI"
+url: "https://forcegui.readthedocs.io"
 keywords:
   - electromyography
   - force steadiness

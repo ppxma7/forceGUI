@@ -1,10 +1,12 @@
 # forceGUI
 
-A MATLAB App used for EMG force trace analysis. 
+A MATLAB and Python App used for EMG force trace analysis. 
 
 Please see [forceGUI_walkthrough.md](forceGUI_walkthrough.md) for a detailed guide. 
 
 Also see [forceGUI_metrics_explained.md](forceGUI_metrics_explained.md) for an explanation of the metrics used. 
+
+The documentation is also online at https://forcegui.readthedocs.io
 
 # Python version
 
@@ -22,30 +24,29 @@ The first run takes a minute while uv sets things up; after that it starts strai
 
 Other commands:
 
-| Command                                    | What it does                                                          |
-| ------------------------------------------ | --------------------------------------------------------------------- |
-| `uv run forcegui-combine --mode TRAP`      | Combine exported result CSVs (the Python `combineMatFileResults.m`)   |
-| `uv run pytest`                            | Run the tests (the MATLAB comparison tests need example files in `data/`) |
+| Command                               | What it does                                                        |
+| ------------------------------------- | ------------------------------------------------------------------- |
+| `uv run forcegui-combine --mode TRAP` | Combine exported result CSVs (the Python `combineMatFileResults.m`) |
 
 Where things live in the Python version:
 
-| MATLAB                                   | Python                                    |
-| ---------------------------------------- | ----------------------------------------- |
-| `forceGUI.mlapp` (callbacks)             | `forcegui/app.py`                         |
-| `forceGUI.mlapp` (layout)                | `forcegui/gui_layout.py`                  |
-| `defaultCalibration.m` (edit for your rig) | `forcegui/default_calibration.py`       |
-| `forceAliases.m` (accepted variable names) | `forcegui/force_aliases.py`             |
-| `calibrateTRAP.m`, `calibrateDerby.m`    | `forcegui/calibration.py`                 |
-| `selectTemplate.m`, `template_*.m`       | `forcegui/templates.py`                   |
-| `loadData_generic.m`, `loadData_redo.m`, `getTimeAxis.m`, `scaleTarget.m`, ... | `forcegui/loading.py` |
-| `lpbutter.m`                             | `forcegui/filtering.py`                   |
-| `computeTRAP.m`, `computeMetrics.m`, `computeRampStuff.m`, `computeBilateralMVC.m` | `forcegui/metrics.py` |
-| `computeSpectralBands.m`                 | `forcegui/spectral.py`                    |
-| `FastApEn.m`, `FastSampEn.m`, `DFA.m`    | `forcegui/complexity.py`                  |
-| `build*ResultsStruct.m`, CSV export      | `forcegui/results.py`                     |
-| figures opened by the functions above    | `forcegui/figures.py`                     |
-| `combineMatFileResults.m`                | `forcegui/combine_results.py`             |
-| (MATLAB behaviour, e.g. `round`, `std`, `filtfilt`) | `forcegui/matlab_compat.py`    |
+| MATLAB                                                                             | Python                            |
+| ---------------------------------------------------------------------------------- | --------------------------------- |
+| `forceGUI.mlapp` (callbacks)                                                       | `forcegui/app.py`                 |
+| `forceGUI.mlapp` (layout)                                                          | `forcegui/gui_layout.py`          |
+| `defaultCalibration.m` (edit for your rig)                                         | `forcegui/default_calibration.py` |
+| `forceAliases.m` (accepted variable names)                                         | `forcegui/force_aliases.py`       |
+| `calibrateTRAP.m`, `calibrateDerby.m`                                              | `forcegui/calibration.py`         |
+| `selectTemplate.m`, `template_*.m`                                                 | `forcegui/templates.py`           |
+| `loadData_generic.m`, `loadData_redo.m`, `getTimeAxis.m`, `scaleTarget.m`, ...     | `forcegui/loading.py`             |
+| `lpbutter.m`                                                                       | `forcegui/filtering.py`           |
+| `computeTRAP.m`, `computeMetrics.m`, `computeRampStuff.m`, `computeBilateralMVC.m` | `forcegui/metrics.py`             |
+| `computeSpectralBands.m`                                                           | `forcegui/spectral.py`            |
+| `FastApEn.m`, `FastSampEn.m`, `DFA.m`                                              | `forcegui/complexity.py`          |
+| `build*ResultsStruct.m`, CSV export                                                | `forcegui/results.py`             |
+| figures opened by the functions above                                              | `forcegui/figures.py`             |
+| `combineMatFileResults.m`                                                          | `forcegui/combine_results.py`     |
+| (MATLAB behaviour, e.g. `round`, `std`, `filtfilt`)                                | `forcegui/matlab_compat.py`       |
 
 # Prerequisites (MATLAB version):
 

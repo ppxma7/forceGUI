@@ -38,7 +38,7 @@ uv run pytest       # run the tests
 
 The basic tests need no data. The tests that compare Python with MATLAB need example recordings and their MATLAB exports in a `data/` folder, and are skipped if the files are not there. `data/` is ignored by git; keep it that way.
 
-The [walkthrough](https://github.com/ppxma7/forceGUI/blob/main/forceGUI_walkthrough.md) explains where each part of the code lives.
+The [walkthrough](https://github.com/ppxma7/forceGUI/blob/HEAD/forceGUI_walkthrough.md) explains where each part of the code lives.
 
 ### Style
 

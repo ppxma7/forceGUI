@@ -30,19 +30,19 @@ The demos show the MATLAB version.
 
 **Trapezoid (TRAP)**
 
-![Trapezoid analysis](https://raw.githubusercontent.com/ppxma7/forceGUI/main/demos/trapdemo.gif)
+![Trapezoid analysis](https://raw.githubusercontent.com/ppxma7/forceGUI/HEAD/demos/trapdemo.gif)
 
 **Matched contraction (MCON)**
 
-![Matched contraction analysis](https://raw.githubusercontent.com/ppxma7/forceGUI/main/demos/mcondemo.gif)
+![Matched contraction analysis](https://raw.githubusercontent.com/ppxma7/forceGUI/HEAD/demos/mcondemo.gif)
 
 **Multiple contractions (TRAP_multi)**
 
-![Multiple contraction analysis](https://raw.githubusercontent.com/ppxma7/forceGUI/main/demos/multicontractrapdemo.gif)
+![Multiple contraction analysis](https://raw.githubusercontent.com/ppxma7/forceGUI/HEAD/demos/multicontractrapdemo.gif)
 
 ## Citing and licence
 
-See [CITATION.cff](https://github.com/ppxma7/forceGUI/blob/main/CITATION.cff) for how to cite forceGUI. It is released under the [GNU GPL v3](https://github.com/ppxma7/forceGUI/blob/main/LICENSE).
+See [CITATION.cff](https://github.com/ppxma7/forceGUI/blob/HEAD/CITATION.cff) for how to cite forceGUI. It is released under the [GNU GPL v3](https://github.com/ppxma7/forceGUI/blob/HEAD/LICENSE).
 
 ```{toctree}
 :hidden:
