@@ -1,7 +1,7 @@
 # forceGUI
 
 <p align="center">
-  <img src="docs/images/banner.png" alt="forceGUI" width="700">
+  <img src="docs/images/forcegui-header.png" alt="forceGUI" width="700">
 </p>
 
 [![Tests](https://github.com/ppxma7/forceGUI/actions/workflows/tests.yml/badge.svg)](https://github.com/ppxma7/forceGUI/actions/workflows/tests.yml)
