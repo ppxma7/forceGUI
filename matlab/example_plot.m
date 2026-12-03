@@ -2,7 +2,8 @@
 % clear all
 % clc
 
-thisfile = 'C:\Users\masgh\data\PM\SU06_MCON_25.mat';
+[fname, fpath] = uigetfile('*.mat', 'Select a recording');
+thisfile = fullfile(fpath, fname);
 load(thisfile)
 
 thisData = Data{1};

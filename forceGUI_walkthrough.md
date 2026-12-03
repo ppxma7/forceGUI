@@ -65,7 +65,7 @@ The packages used are NumPy, SciPy, Matplotlib, PySide6 (the window) and h5py (v
 
 **Steps**
 
-1. In MATLAB, `cd` into the folder, or add it to the path: `addpath('path/to/forceGUI')`.
+1. In MATLAB, `cd` into the `matlab` folder inside forceGUI, or add it to the path: `addpath('path/to/forceGUI/matlab')`.
 2. Type `forceGUI` in the Command Window.
 
 All helper functions must be on the path, because the app calls them by name. The GUI prints a banner with its version to the Command Window on startup. Keep the Command Window visible: much of the diagnostic output goes there.
@@ -521,7 +521,7 @@ Two things to watch if you are used to MATLAB:
 
 ## 18. Repository map
 
-| Purpose                       | MATLAB                                                                                                                                    | Python (`forcegui/`)          |
+| Purpose                       | MATLAB (`matlab/`)                                                                                                                        | Python (`forcegui/`)          |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
 | App and callbacks             | `forceGUI.mlapp`                                                                                                                          | `app.py`                      |
 | Window layout                 | `forceGUI.mlapp`                                                                                                                          | `gui_layout.py`, `widgets.py` |
@@ -538,5 +538,7 @@ Two things to watch if you are used to MATLAB:
 | Results and CSV               | `buildTRAPResultsStruct.m`, `buildResultsStruct.m`, `buildRampResultsStruct.m`                                                            | `results.py`                  |
 | Combine CSVs                  | `combineMatFileResults.m`                                                                                                                 | `combine_results.py`          |
 | MATLAB-matching helpers       | (built into MATLAB)                                                                                                                       | `matlab_compat.py`            |
+
+Older MATLAB functions that the app no longer uses are kept in `matlab/legacy/`. The example data are in `data/`, the tests in `tests/` and the documentation website in `docs/`.
 
 **Licence:** GNU GPL v3 (see `LICENSE`).

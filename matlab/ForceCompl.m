@@ -1,7 +1,6 @@
 
 %% Compute Approximate Entropy (ApEn) and Sample Entropy (SampEn)
-addpath('C:\Users\mszmjp1\OneDrive - The University of Nottingham\Documents\MATLAB\ForForce'); % Add file path to functions
-% 4 seperate functions required
+% 4 seperate functions required (in this folder, so it must be on the MATLAB path)
 
 m = 2;  % Embedding dimension
 r = 0.1; % Tolerance (0.1 * std of signal as per Pethick and Mauger)
