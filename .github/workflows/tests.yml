@@ -1,0 +1,15 @@
+# Runs the tests on GitHub every time code is pushed or a pull request is opened.
+# The result is shown by the "Tests" badge at the top of README.md.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7          # get the code
+      - uses: astral-sh/setup-uv@v10.4.2   # install uv
+      - run: uv run pytest -rs             # run the tests (-rs lists any skipped ones)

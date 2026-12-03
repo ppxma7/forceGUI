@@ -1,5 +1,10 @@
 # forceGUI
 
+[![Tests](https://github.com/ppxma7/forceGUI/actions/workflows/tests.yml/badge.svg)](https://github.com/ppxma7/forceGUI/actions/workflows/tests.yml)
+[![Documentation](https://readthedocs.org/projects/forcegui/badge/?version=latest)](https://forcegui.readthedocs.io)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+
 A MATLAB and Python App used for EMG force trace analysis. 
 
 Please see [forceGUI_walkthrough.md](forceGUI_walkthrough.md) for a detailed guide. 
