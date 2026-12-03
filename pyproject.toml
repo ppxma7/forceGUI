@@ -1,0 +1,38 @@
+[project]
+name = "forcegui"
+version = "0.1.5a0"
+description = "A GUI for analysing force traces recorded alongside EMG experiments"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "PySide6-Essentials>=6.6",
+    "h5py>=3.10",
+]
+
+[project.urls]
+Repository = "https://github.com/ppxma7/forceGUI"
+
+# Commands that `uv run ...` can start
+[project.scripts]
+forcegui = "forcegui.app:main"
+forcegui-combine = "forcegui.combine_results:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["forcegui"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["data/", "demos/", "legacy/", "*.m", "*.mlapp", "*.mlx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,96 @@
+"""
+Small tests that need no data files (so they can run anywhere, e.g. on GitHub).
+They check the MATLAB-compatibility helpers and a full TRAP calculation on a
+synthetic (made-up) trapezoid.
+
+Run with:   uv run pytest
+"""
+
+import os
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+import matplotlib
+matplotlib.use("Agg")
+
+import numpy as np
+
+from forcegui.calibration import calibrate_trap, get_default_calibration
+from forcegui.matfile import load_mat, save_mat
+from forcegui.matlab_compat import hanning, matlab_round, std, str2num, take, xcorr
+from forcegui.metrics import compute_trap
+from forcegui.templates import find_true_runs
+
+
+def test_matlab_round_rounds_halves_away_from_zero():
+    assert list(matlab_round(np.array([0.5, 1.5, 2.5, -2.5]))) == [1, 2, 3, -3]
+
+
+def test_hanning_matches_matlab():
+    # MATLAB: hanning(4) = [0.3455 0.9045 0.9045 0.3455]
+    assert np.allclose(hanning(4), [0.3454915, 0.9045085, 0.9045085, 0.3454915])
+
+
+def test_std_uses_n_minus_1():
+    assert np.isclose(std([1, 2, 3, 4]), 1.2909944487358056)
+
+
+def test_take_is_one_based_and_inclusive():
+    x = np.array([10, 20, 30, 40])
+    assert list(take(x, 2, 3)) == [20, 30]
+
+
+def test_xcorr_matches_definition():
+    rng = np.random.default_rng(0)
+    x = rng.standard_normal(30)
+    y = rng.standard_normal(30)
+    c, lags = xcorr(x, y)
+    for k, m in enumerate(lags):
+        expected = 0.0
+        for n in range(30):
+            if 0 <= n + m < 30:
+                expected = expected + x[n + m] * y[n]
+        assert np.isclose(c[k], expected)
+
+
+def test_str2num():
+    assert str2num("5 2") == [5.0, 2.0]
+    assert str2num("[10, 3]") == [10.0, 3.0]
+    assert str2num("abc") == []
+
+
+def test_find_true_runs():
+    mask = np.array([False, True, True, False, True])
+    assert find_true_runs(mask) == [(1, 2), (4, 4)]
+
+
+def test_calibration_ankle_left():
+    calib = get_default_calibration()
+    force, _ = calibrate_trap(np.array([0.0206 + 0.0938]), "Ankle", "Left", [], calib)
+    assert np.isclose(force[0], 9.81)   # exactly 1 kg on the ankle rig
+
+
+def test_trap_metrics_on_synthetic_plateau():
+    fs = 2000.0
+    rng = np.random.default_rng(1)
+    plateau = 100 + rng.standard_normal(int(8 * fs))   # 8 s at ~100 N
+    metrics = compute_trap(plateau, fs)
+    assert abs(metrics["steady_mean"] - 100) < 0.1
+    assert metrics["CoV_5s"] <= metrics["worstCoV_5s"]
+    assert 0 < metrics["ratioCoV_2s"] <= 1
+
+
+def test_mat_file_round_trip(tmp_path):
+    path = str(tmp_path / "test.mat")
+    original = {
+        "Code": "abc",
+        "Signal": np.arange(5.0),
+        "Segments": {"Ramp1": np.array([1.0, 3.0])},
+        "Contractions": [{"fs": 2000.0}, {"fs": 1000.0}],
+    }
+    save_mat(path, original)
+    loaded = load_mat(path)
+    assert loaded["Code"] == "abc"
+    assert np.array_equal(loaded["Signal"], np.arange(5.0))
+    assert np.array_equal(loaded["Segments"]["Ramp1"], [1.0, 3.0])
+    assert loaded["Contractions"][1]["fs"] == 1000.0
