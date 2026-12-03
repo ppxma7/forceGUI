@@ -53,20 +53,20 @@ ENTROPY_TOLERANCE = 1e-4   # see assert_close_to_matlab for why
 # One entry per example recording: the file name start and the dropdown
 # settings that were used in MATLAB.
 EXAMPLES = [
-    dict(name="SINGLE_NU_03_TA_L_S3_10HOLD_02",
+    dict(name="SINGLECHAN_TA_L_10HOLD",
          analysis="TRAP", rig="None", mode="Single Channel", channel="Left"),
-    dict(name="MULTI_REPEATABILITY_02NB_TA_righ_trap_pull_50_STATIC_20260707_123006",
+    dict(name="MULTICHAN_TA_righ_trap_pull_50",
          analysis="TRAP", rig="None", mode="Multi Channel", channel="Right"),
-    dict(name="FATIGUE_01MP_TA_PRE1_R_MCON_25_FORCE",
+    dict(name="MCON_R_25",
          analysis="MCON", rig="None", mode="Multi Channel", channel="Right"),
-    dict(name="MULTI_LEGACY_FATIGUE_01MP_TA_PRE1_R_TRAP_10_FORCE",
+    dict(name="MULTICHAN_LEGACY_TA_R_TRAP_10",
          analysis="TRAP", rig="None", mode="Multi Channel", channel="Right"),
-    dict(name="SINGLE_07RAMP30_POST._Edited_Nikki",
+    dict(name="SINGLECHAN_RAMP30",
          analysis="RAMP", rig="None", mode="Single Channel", channel="Left"),
 ]
 
 # TRAP_multi: one export per contraction. (raw file name, contraction, label)
-MULTI_CONTRACTION_RAW_NAME = "MULTITRAP_OT_TRAPS_multicontractTRAP"
+MULTI_CONTRACTION_RAW_NAME = "MULTITRAP"
 MULTI_CONTRACTION_EXAMPLES = [
     dict(contraction=1, label="10"),
     dict(contraction=2, label="25"),

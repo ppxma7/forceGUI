@@ -4,8 +4,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Participant data - never commit
-data/
 
 # Compiled source
 *.com

@@ -20,7 +20,7 @@ Open an issue describing what you need and why. For a new metric, please give it
 
 ## Changing the code
 
-1. Fork the repository and create a branch from `main`.
+1. Fork the repository and create a branch from `generic_loading`.
 2. Make your change.
 3. Run the tests.
 4. Open a pull request that says what changed and why.
@@ -36,7 +36,12 @@ uv run forcegui     # start the app
 uv run pytest       # run the tests
 ```
 
-The basic tests need no data. The tests that compare Python with MATLAB need example recordings and their MATLAB exports in a `data/` folder, and are skipped if the files are not there. `data/` is ignored by git; keep it that way.
+There are two kinds of test:
+
+- **Basic tests** check the calculations on made-up signals. They need no data and always run.
+- **MATLAB comparison tests** run example recordings through the Python app and check that the results match those saved by the MATLAB app. Each one is skipped, with a message saying which file is missing, if its example files are not available.
+
+Never commit recordings of participants, unless they are anonymised and sharing them is allowed.
 
 The [walkthrough](https://github.com/ppxma7/forceGUI/blob/HEAD/forceGUI_walkthrough.md) explains where each part of the code lives.
 
