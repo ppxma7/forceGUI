@@ -132,7 +132,7 @@ A time–frequency plot (STFT) is also shown, for seeing how the spectrum change
 
 ## References
 
-[1] Enoka RM, Farina D. Force Steadiness: From Motor Units to Voluntary Actions. *Physiology* 36: 114-130, 2021. doi: 10.1152/physiol.00027.2020. https://doi.org/10.1152/physiol.00027.202
+[1] Enoka RM, Farina D. Force Steadiness: From Motor Units to Voluntary Actions. *Physiology* 36: 114-130, 2021. doi: 10.1152/physiol.00027.2020. https://doi.org/10.1152/physiol.00027.2020
 
 [2] Lin DC, McGowan CP, Blum KP, Ting LH. Yank: the time derivative of force is an important biomechanical variable in sensorimotor systems. J Exp Biol. 2019 Sep 12;222(Pt 18):jeb180414. doi: 10.1242/jeb.180414. PMID: 31515280; PMCID: PMC6765171.
 

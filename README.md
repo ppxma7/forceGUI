@@ -8,7 +8,7 @@ Also see [forceGUI_metrics_explained.md](forceGUI_metrics_explained.md) for an e
 
 # Python version
 
-forceGUI is also available as a Python 3 app (the `forcegui/` folder). It has the same window, buttons, workflow and results as the MATLAB app, and reads and writes the same `.mat` files (a MATLAB `*_fullstate.mat` can be redone in Python).
+forceGUI is also available as a Python 3 app (the `forcegui/` folder). It has the same window, buttons, workflow and results as the MATLAB app, and reads and writes the same `.mat` files (a MATLAB `*_fullstate.mat` can be redone in Python and vice versa).
 
 **Install and run** (Windows, macOS or Linux). You only need [uv](https://docs.astral.sh/uv/getting-started/installation/); it downloads the right Python and all packages by itself:
 

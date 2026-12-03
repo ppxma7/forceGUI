@@ -1,0 +1,69 @@
+# Contributing to forceGUI
+
+Thank you for helping to improve forceGUI. Bug reports, questions, documentation fixes and code are all welcome.
+
+## Reporting a problem or asking a question
+
+Open an issue at https://github.com/ppxma7/forceGUI/issues and include:
+
+- which version you ran (Python or MATLAB) and your operating system;
+- your **Analysis**, **Rig**, **Mode** and **Channel** settings;
+- the steps you took, what you expected and what happened;
+- the full error message from the terminal (Python) or Command Window (MATLAB);
+- the variable names and sizes in your file (for example the output of `whos -file myfile.mat`).
+
+**Never attach participant data** to an issue or pull request. Issues are public. If a problem needs a file to reproduce it, make one with made-up numbers.
+
+## Suggesting a feature or a new metric
+
+Open an issue describing what you need and why. For a new metric, please give its definition and a reference.
+
+## Changing the code
+
+1. Fork the repository and create a branch from `main`.
+2. Make your change.
+3. Run the tests.
+4. Open a pull request that says what changed and why.
+
+### Setting up
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then:
+
+```
+git clone https://github.com/<your-username>/forceGUI.git
+cd forceGUI
+uv run forcegui     # start the app
+uv run pytest       # run the tests
+```
+
+The basic tests need no data. The tests that compare Python with MATLAB need example recordings and their MATLAB exports in a `data/` folder, and are skipped if the files are not there. `data/` is ignored by git; keep it that way.
+
+The [walkthrough](https://github.com/ppxma7/forceGUI/blob/main/forceGUI_walkthrough.md) explains where each part of the code lives.
+
+### Style
+
+forceGUI is research code that other scientists should be able to read and edit.
+
+- Prefer clear code to clever or compact code: two simple lines are better than one dense one.
+- Comment the reason for anything that is not obvious.
+- Keep calculations out of the window code where possible.
+
+### Keeping Python and MATLAB in step
+
+The two versions are meant to give the same results and share file formats.
+
+- If you change a calculation, calibration value, accepted variable name or exported column, change it in both versions. If you can only do one, say so in the pull request.
+- Do not rename the app's stored variables: they are the variable names in `*_fullstate.mat` files, which Redo relies on.
+- Add or update a test for any change to a result.
+
+### Documentation
+
+Update `forceGUI_walkthrough.md` and `forceGUI_metrics_explained.md` when behaviour or metrics change. The documentation website is built from these files. To build it locally (then open `site/index.html`):
+
+```
+uv run --no-project --with-requirements docs/requirements.txt sphinx-build -W docs site
+```
+
+## Licence
+
+forceGUI is licensed under the GNU General Public License v3.0. By contributing, you agree that your contribution is released under the same licence. Only submit code that you wrote or that has a compatible licence, and say where it came from.

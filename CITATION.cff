@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use forceGUI in your research, please cite it using the information below."
+title: "forceGUI: analysis of force traces recorded alongside EMG experiments"
+type: software
+abstract: >-
+  forceGUI is an app, available in Python and MATLAB, for analysing force
+  traces recorded during isometric contractions. It loads and calibrates a
+  recording, filters it, lets the user mark the segments of interest, computes
+  steadiness, complexity, spectral, ramp, tracking and MVC metrics, and
+  exports the results.
+authors:
+  - given-names: Michael
+    family-names: Asghar
+    # orcid: "https://orcid.org/0000-0002-6417-1883"
+    # affiliation: "University of Nottingham"
+  - given-names: Mathew
+    family-names: Piasecki
+    # orcid: "https://orcid.org/0000-0002-7804-4631"
+    # affiliation: "University of Nottingham"
+version: 0.1.5-alpha
+license: GPL-3.0-only
+repository-code: "https://github.com/ppxma7/forceGUI"
+keywords:
+  - electromyography
+  - force steadiness
+  - motor control
+  - isometric contraction
+  - signal processing

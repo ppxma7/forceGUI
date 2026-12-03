@@ -1,0 +1,4 @@
+# Packages needed to build the documentation website (not to run the app)
+sphinx>=8,<10
+myst-parser>=4,<6
+sphinx-rtd-theme>=3,<4
