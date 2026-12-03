@@ -1,5 +1,9 @@
 # forceGUI
 
+<p align="center">
+  <img src="docs/images/banner.png" alt="forceGUI" width="700">
+</p>
+
 [![Tests](https://github.com/ppxma7/forceGUI/actions/workflows/tests.yml/badge.svg)](https://github.com/ppxma7/forceGUI/actions/workflows/tests.yml)
 [![Documentation](https://readthedocs.org/projects/forcegui/badge/?version=latest)](https://forcegui.readthedocs.io)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)

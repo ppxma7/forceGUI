@@ -1,5 +1,7 @@
 # forceGUI
 
+![forceGUI](images/banner.png)
+
 forceGUI analyses force traces recorded alongside EMG experiments (isometric contractions on ankle, hand, knee, arm and Derby Chair rigs). It takes you from a raw `.mat` recording to a table of metrics:
 
 **Load File → Filter → Select Segment → Compute Metrics → Export Results**
