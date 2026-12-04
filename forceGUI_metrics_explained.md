@@ -71,7 +71,7 @@
 
 **PSD_Low (1–5 Hz), PSD_Mid (5–15 Hz), PSD_High (15–30 Hz)** (absolute, N²) [5]
 
-- *How:* the plateau is low-passed at 35 Hz, then Welch's method (1 s Hann window, 50% overlap) gives a power spectral density. Band power is the sum of the PSD within the band times the frequency step. Absolute band power is the share of the force variance (N²) in that band. **PSD_Total** is the power across the whole spectrum.
+- *How:* the plateau is taken from the **unfiltered** force (calibrated and baseline-corrected, but before the 20 Hz Cut off filter, which would remove most of the 15–30 Hz band). It is low-passed at 35 Hz, then Welch's method (1 s Hann window, 50% overlap) gives a power spectral density. Band power is the sum of the PSD within the band times the frequency step. Absolute band power is the share of the force variance (N²) in that band. **PSD_Total** is the power across the whole spectrum.
 
 - **_Rel versions (%):** band power / total × 100. They don't sum to 100%, because the total also includes frequencies below 1 Hz and above 30 Hz.
 

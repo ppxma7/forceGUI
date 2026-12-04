@@ -311,7 +311,7 @@ Press **Compute Metrics**. If results are already in the table you must press **
 
 **Custom CoV windows:** the **CoV win** field takes a list of window lengths in seconds, e.g. `5 2` (the default if blank) or `10 3`. Column names follow the length (`CoV10s`, `Mean10s`, `STD10s`). `WorstCoV…` and `CoVratio…` columns follow the same naming (e.g. `WorstCoV10s`, `CoVratio10s`). A window longer than the plateau gives NaN. In MATLAB use whole numbers: a fractional window such as `2.5` produces an invalid field name and an error. The Python version accepts fractions.
 
-**Spectral bands** (also computed for TRAP): the plateau is low-passed at 35 Hz, then Welch's method (1 s Hann window, 50% overlap) gives:
+**Spectral bands** (also computed for TRAP): the plateau is taken from the unfiltered force (before the Cut off filter, which would remove most of the 15–30 Hz band), low-passed at 35 Hz, then Welch's method (1 s Hann window, 50% overlap) gives:
 
 | Band   | Range    |
 | ------ | -------- |
@@ -533,7 +533,7 @@ Two things to watch if you are used to MATLAB:
 | Filter                        | `lpbutter.m`                                                                                                                              | `filtering.py`                |
 | Metrics                       | `computeTRAP.m`, `computeMetrics.m` (MCON), `computeRampStuff.m`, `computeBilateralMVC.m`                                                 | `metrics.py`                  |
 | Entropy and DFA               | `FastApEn.m`, `FastSampEn.m`, `calc_entropy.m`, `DFA.m`                                                                                   | `complexity.py`               |
-| Spectral bands                | `computeSpectralBands.m`                                                                                                                  | `spectral.py`                 |
+| Spectral bands                | `computeSpectralBands.m`, `extractUnfilteredPlateau.m`                                                                                    | `spectral.py`                 |
 | Pop-up figures                | `plotBandsTFS.m` and inside the functions above                                                                                           | `figures.py`                  |
 | Results and CSV               | `buildTRAPResultsStruct.m`, `buildResultsStruct.m`, `buildRampResultsStruct.m`                                                            | `results.py`                  |
 | Combine CSVs                  | `combineMatFileResults.m`                                                                                                                 | `combine_results.py`          |

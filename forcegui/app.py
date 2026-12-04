@@ -43,7 +43,7 @@ from forcegui.metrics import (compute_bilateral_mvc, compute_metrics,
 from forcegui.results import (build_ramp_results_struct, build_results_struct,
                               build_trap_results_struct, order_columns_for_export,
                               write_results_csv)
-from forcegui.spectral import compute_spectral_bands
+from forcegui.spectral import compute_spectral_bands, unfiltered_plateau
 from forcegui.templates import select_template
 
 APP_NAME = "forceGUI v0.1.5-alpha"
@@ -1031,8 +1031,24 @@ class ForceGUI(QWidget):
             else:
                 fs_psd = self.Data["fs"]
 
+            # The PSD uses the plateau from the UNFILTERED force: forcewave has
+            # been low-pass filtered (20 Hz by default), which would remove
+            # most of the 15-30 Hz band.
+            if is_multi:
+                contraction = self.data_item(ii)
+                psd_wave, found = unfiltered_plateau(contraction.get("Force"),
+                                                     contraction.get("ForceFilt"),
+                                                     self.segment_slot(ii)["Plateau"],
+                                                     self.forcewave)
+            else:
+                psd_wave, found = unfiltered_plateau(self.Perf, self.PerfFilt,
+                                                     self.Segments["Plateau"], self.forcewave)
+            if not found:
+                print("Warning: unfiltered force not available (e.g. a fullstate file saved "
+                      "by an older version), so the PSD bands use the filtered plateau.")
+
             # Compute PSD frequency bands across plateau
-            psd_bands = compute_spectral_bands(self.forcewave, fs_psd)
+            psd_bands = compute_spectral_bands(psd_wave, fs_psd)
             figures.plot_bands_tfs(psd_bands)
 
             # Append absolute band powers (N^2) to metrics and the Results table
@@ -1144,6 +1160,7 @@ class ForceGUI(QWidget):
 
         # Signals and segments (unchanged)
         S["PerfFilt"] = self.PerfFilt
+        S["Perf"] = self.Perf   # unfiltered force, so Redo can recompute the PSD bands
         S["TargetFilt"] = self.TargetFilt
         S["forcewave"] = self.forcewave
         S["targetwave"] = self.targetwave

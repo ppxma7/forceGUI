@@ -12,7 +12,45 @@ import math
 import numpy as np
 from scipy import signal as sps
 
-from forcegui.matlab_compat import filtfilt, hanning, nextpow2, matlab_round
+from forcegui.matlab_compat import filtfilt, hanning, is_empty, nextpow2, matlab_round, take
+
+
+def unfiltered_plateau(unfiltered, filtered, plateau, fallback):
+    """The plateau cut from the force BEFORE the low-pass filter.
+    (MATLAB: extractUnfilteredPlateau.m)
+
+    The spectral bands go up to 30 Hz, but the plateau used for the other
+    metrics (forcewave) has already been low-pass filtered (20 Hz by default),
+    which would remove most of the 15-30 Hz band. So the PSD uses the same
+    plateau samples taken from the unfiltered (calibrated, baseline-corrected)
+    force instead.
+
+    unfiltered  the whole unfiltered trace (app.Perf, or Data(ii).Force for TRAP_multi)
+    filtered    the whole filtered trace it must match (app.PerfFilt / Data(ii).ForceFilt)
+    plateau     [first, last] plateau samples, 1-based and inclusive (Segments.Plateau)
+    fallback    what to use if the unfiltered plateau can't be found (forcewave)
+
+    Returns (plateau signal, True) or (fallback, False). The fallback is used
+    for fullstate files saved before Perf was exported, or if the unfiltered
+    trace doesn't line up with the filtered one.
+    """
+    if is_empty(unfiltered) or is_empty(filtered) or is_empty(plateau):
+        return fallback, False
+
+    unfiltered = np.asarray(unfiltered, dtype=float)
+    filtered = np.asarray(filtered, dtype=float)
+    # must be one signal, the same length as the filtered trace
+    if unfiltered.size != filtered.size or unfiltered.size != max(unfiltered.shape):
+        return fallback, False
+    unfiltered = np.ravel(unfiltered)
+
+    plateau = np.ravel(plateau)
+    first = int(plateau[0])
+    last = int(plateau[1])
+    if first < 1 or last > unfiltered.size or last <= first:
+        return fallback, False
+
+    return take(unfiltered, first, last), True
 
 
 def compute_spectral_bands(force_trace, fs):

@@ -52,7 +52,7 @@ Where things live in the Python version:
 | `loadData_generic.m`, `loadData_redo.m`, `getTimeAxis.m`, `scaleTarget.m`, ...     | `forcegui/loading.py`             |
 | `lpbutter.m`                                                                       | `forcegui/filtering.py`           |
 | `computeTRAP.m`, `computeMetrics.m`, `computeRampStuff.m`, `computeBilateralMVC.m` | `forcegui/metrics.py`             |
-| `computeSpectralBands.m`                                                           | `forcegui/spectral.py`            |
+| `computeSpectralBands.m`, `extractUnfilteredPlateau.m`                             | `forcegui/spectral.py`            |
 | `FastApEn.m`, `FastSampEn.m`, `DFA.m`                                              | `forcegui/complexity.py`          |
 | `build*ResultsStruct.m`, CSV export                                                | `forcegui/results.py`             |
 | figures opened by the functions above                                              | `forcegui/figures.py`             |

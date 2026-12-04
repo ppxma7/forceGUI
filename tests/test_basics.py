@@ -94,3 +94,48 @@ def test_mat_file_round_trip(tmp_path):
     assert np.array_equal(loaded["Signal"], np.arange(5.0))
     assert np.array_equal(loaded["Segments"]["Ramp1"], [1.0, 3.0])
     assert loaded["Contractions"][1]["fs"] == 1000.0
+
+
+def test_unfiltered_plateau_cuts_the_same_samples():
+    from forcegui.spectral import unfiltered_plateau
+    raw = np.arange(1.0, 11.0)
+    filtered = raw * 2
+    fallback = np.array([-1.0])
+    wave, found = unfiltered_plateau(raw, filtered, np.array([3.0, 6.0]), fallback)
+    assert found
+    assert list(wave) == [3, 4, 5, 6]   # MATLAB raw(3:6)
+
+
+def test_unfiltered_plateau_falls_back_when_unusable():
+    from forcegui.spectral import unfiltered_plateau
+    raw = np.arange(1.0, 11.0)
+    fallback = np.array([-1.0])
+    cases = [
+        (None, raw, [3, 6]),                         # no Perf (old fullstate file)
+        (raw[:5], raw, [3, 6]),                      # does not line up with the filtered trace
+        (np.column_stack([raw, raw]), raw, [3, 6]),  # not one signal
+        (raw, raw, [8, 12]),                         # plateau past the end
+        (raw, raw, None),                            # no plateau
+    ]
+    for unfiltered, filtered, plateau in cases:
+        wave, found = unfiltered_plateau(unfiltered, filtered, plateau, fallback)
+        assert not found
+        assert wave is fallback
+
+
+def test_psd_bands_use_unfiltered_plateau():
+    """The 15-30 Hz band must survive: a 20 Hz low-pass would remove a 25 Hz wobble."""
+    from forcegui.filtering import lpbutter
+    from forcegui.spectral import compute_spectral_bands, unfiltered_plateau
+    fs = 2000
+    t = np.arange(0, 10, 1 / fs)
+    raw = 100 + np.sin(2 * np.pi * 25 * t)
+    filtered = lpbutter(raw, 20, fs)
+    plateau = np.array([2001.0, 18000.0])
+    forcewave = take(filtered, 2001, 18000)
+
+    wave, found = unfiltered_plateau(raw, filtered, plateau, forcewave)
+    assert found
+    high_unfiltered = compute_spectral_bands(wave, fs)["High"]
+    high_filtered = compute_spectral_bands(forcewave, fs)["High"]
+    assert high_unfiltered > 10 * high_filtered
