@@ -139,3 +139,38 @@ def test_psd_bands_use_unfiltered_plateau():
     high_unfiltered = compute_spectral_bands(wave, fs)["High"]
     high_filtered = compute_spectral_bands(forcewave, fs)["High"]
     assert high_unfiltered > 10 * high_filtered
+
+
+def _fluctuations(fs, seconds=20, seed=0):
+    t = np.arange(seconds * fs) / fs
+    rng = np.random.default_rng(seed)
+    return t, (0.5 * np.sin(2 * np.pi * 3 * t) + 0.3 * np.sin(2 * np.pi * 10 * t)
+               + 0.1 * np.sin(2 * np.pi * 20 * t) + 0.05 * rng.standard_normal(len(t)))
+
+
+def test_spectral_bands_do_not_depend_on_mean_force():
+    # The same fluctuations at different mean forces must give the same bands.
+    from forcegui.spectral import compute_spectral_bands
+    fs = 1000
+    _, fluct = _fluctuations(fs)
+    ref = compute_spectral_bands(fluct, fs)
+    assert ref["Low_Rel"] > ref["Mid_Rel"] > ref["High_Rel"] > 0
+    for mean_force in (50, 200):
+        b = compute_spectral_bands(fluct + mean_force, fs)
+        for key in ("Low", "Mid", "High", "Total", "Low_Rel", "Mid_Rel", "High_Rel"):
+            assert np.isclose(b[key], ref[key], rtol=1e-6, atol=1e-9), key
+
+
+def test_tracking_lag_not_biased_by_mean_force():
+    # A delayed copy of the target should give the true lag, whatever the offset.
+    from forcegui.metrics import compute_metrics
+    fs = 1000
+    t = np.arange(20 * fs) / fs
+    rng = np.random.default_rng(1)
+    for mean_force in (0, 10, 50):
+        target = mean_force + 5 * np.sin(2 * np.pi * 0.2 * t)
+        for true_lag in (100, 300):
+            force = np.roll(target, true_lag) + 0.2 * rng.standard_normal(len(t))
+            lag = compute_metrics(force, target)["lag"]
+            # xcorr(target, force): force lagging behind target gives a negative lag
+            assert abs(lag + true_lag) <= 5, (mean_force, true_lag, lag)

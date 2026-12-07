@@ -98,6 +98,13 @@ def compute_spectral_bands(force_trace, fs):
     bands["t"] = t
     bands["filtF"] = filt_force
 
+    # Remove the mean (the steady force level) before any spectral analysis.
+    # Otherwise the large DC component leaks through the Hanning window into
+    # the 1-2 Hz bins and dominates Total power, so the band metrics would
+    # mostly reflect how hard the person pushes rather than force fluctuations.
+    # filtF above is left untouched so plots still show the real force.
+    fluct = filt_force - np.mean(filt_force)
+
     # 2. Welch's PSD for average band metrics
     # Chops the force trace into overlapping 1 s chunks, runs an FFT on every
     # chunk and averages them. The Hanning window tapers the edges of each
@@ -112,8 +119,9 @@ def compute_spectral_bands(force_trace, fs):
     # MATLAB pwelch's default FFT length
     nfft_welch = max(256, 2 ** nextpow2(window_length))
 
-    # detrend=False because MATLAB's pwelch does not remove the mean
-    f, pxx = sps.welch(filt_force, fs=fs, window=win, nperseg=window_length,
+    # detrend=False because the mean has already been removed above (and
+    # MATLAB's pwelch does not detrend, so both versions match)
+    f, pxx = sps.welch(fluct, fs=fs, window=win, nperseg=window_length,
                        noverlap=noverlap, nfft=nfft_welch, detrend=False,
                        return_onesided=True, scaling="density", average="mean")
 
@@ -168,7 +176,7 @@ def compute_spectral_bands(force_trace, fs):
     # High NFFT zero-padding interpolates fine frequency bins (e.g. 4096 points)
     nfft = max(4096, 2 ** nextpow2(stft_win_len * 4))
 
-    S, F_spec, T_spec = _matlab_spectrogram(filt_force, hanning(stft_win_len),
+    S, F_spec, T_spec = _matlab_spectrogram(fluct, hanning(stft_win_len),
                                             stft_overlap, nfft, fs)
 
     # Power in decibels (eps avoids log of zero)

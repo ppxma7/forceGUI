@@ -41,8 +41,11 @@ def _left_right_coupling(extra):
     left_filt = lpbutter(left, extra["cutoff"], extra["fs"])
     right_filt = lpbutter(right, extra["cutoff"], extra["fs"])
 
-    # Cross-correlation
-    xc, lags = xcorr(left_filt, right_filt)
+    # Cross-correlation of the mean-removed traces. Without removing the mean,
+    # the mean x mean term adds a triangle peaking at zero lag that swamps
+    # the real lag whenever there is a force offset.
+    xc, lags = xcorr(left_filt - np.mean(left_filt),
+                     right_filt - np.mean(right_filt))
     i_max = int(np.argmax(np.abs(xc)))
 
     lr_lag = float(lags[i_max])
@@ -57,8 +60,11 @@ def compute_metrics(forcewave, targetwave, extra=None):
     """Tracking-error metrics for MCON: how well the force follows the target."""
     metrics = {}
 
-    # Cross-correlation lag
-    cross_corr, lags = xcorr(targetwave, forcewave)
+    # Cross-correlation lag, on mean-removed signals (see _left_right_coupling)
+    targetwave = np.asarray(targetwave, dtype=float)
+    forcewave = np.asarray(forcewave, dtype=float)
+    cross_corr, lags = xcorr(targetwave - np.mean(targetwave),
+                             forcewave - np.mean(forcewave))
     max_index = int(np.argmax(np.abs(cross_corr)))
     metrics["lag"] = float(lags[max_index])
 

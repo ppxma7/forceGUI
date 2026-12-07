@@ -38,6 +38,13 @@ filtForce = filtfilt(b, a, forceTrace);
 bands.t = t;
 bands.filtF = filtForce;
 
+% Remove the mean (the steady force level) before any spectral analysis.
+% Otherwise the large DC component leaks through the Hanning window into
+% the 1-2 Hz bins and dominates Total power, so the band metrics would
+% mostly reflect how hard the person pushes rather than force fluctuations.
+% bands.filtF above is left untouched so plots still show the real force.
+fluct = filtForce - mean(filtForce);
+
 % 2. Welch's PSD for average band metrics
 windowLength = round(fs);
 win = hanning(windowLength);
@@ -53,7 +60,7 @@ end
 % averages all the FFTs togethe
 %
 % use Hanning window vector (1s) that tapers the edges of each slice to prevent spectral leakage.
-[pxx, f] = pwelch(filtForce, win, noverlap, [], fs);
+[pxx, f] = pwelch(fluct, win, noverlap, [], fs);
 
 % 3. Frequency Step Size & Band Indices
 df = f(2) - f(1); % Frequency step resolution (Hz)
@@ -99,7 +106,7 @@ nfft = max(4096, 2^nextpow2(stftWinLen * 4));
 %  % Computes a 2D Time-Frequency map showing how frequency content changes moment-by-moment.
 % similar to Welch but does with sliding window and doesnt average.
 
-[S, F_spec, T_spec] = spectrogram(filtForce, hanning(stftWinLen), stftOverlap, nfft, fs);
+[S, F_spec, T_spec] = spectrogram(fluct, hanning(stftWinLen), stftOverlap, nfft, fs);
 
 % use decibels better - transform to log
 % spectral density here is N^2/Hz or W/Hz

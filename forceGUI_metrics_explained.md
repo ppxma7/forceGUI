@@ -71,7 +71,7 @@
 
 **PSD_Low (1–5 Hz), PSD_Mid (5–15 Hz), PSD_High (15–30 Hz)** (absolute, N²) [5]
 
-- *How:* the plateau is taken from the **unfiltered** force (calibrated and baseline-corrected, but before the 20 Hz Cut off filter, which would remove most of the 15–30 Hz band). It is low-passed at 35 Hz, then Welch's method (1 s Hann window, 50% overlap) gives a power spectral density. Band power is the sum of the PSD within the band times the frequency step. Absolute band power is the share of the force variance (N²) in that band. **PSD_Total** is the power across the whole spectrum.
+- *How:* the plateau is taken from the **unfiltered** force (calibrated and baseline-corrected, but before the 20 Hz Cut off filter, which would remove most of the 15–30 Hz band). It is low-passed at 35 Hz and its mean is removed (otherwise the steady force level would leak into the lowest bins and swamp the bands), then Welch's method (1 s Hann window, 50% overlap) gives a power spectral density. Band power is the sum of the PSD within the band times the frequency step. Absolute band power is the share of the force variance (N²) in that band. **PSD_Total** is the power across the whole spectrum (0 Hz to fs/2), including slow drift below 1 Hz, so the three relative band powers do not add up to 100%.
 
 - **_Rel versions (%):** band power / total × 100. They don't sum to 100%, because the total also includes frequencies below 1 Hz and above 30 Hz.
 
@@ -102,7 +102,7 @@ A time–frequency plot (STFT) is also shown, for seeing how the spectrum change
 
 **Lag (samples)**
 
-- *How:* lag at the peak of the cross-correlation between target and force. Divide by the sampling frequency for seconds.
+- *How:* lag at the peak of the cross-correlation between the mean-removed target and force. Divide by the sampling frequency for seconds.
 - *Why:* the delay with which the participant follows the target, reflecting visuomotor processing and feedback delay. Longer delays are often seen in older adults and in some neurological conditions.
 
 **Corr**
@@ -118,10 +118,10 @@ A time–frequency plot (STFT) is also shown, for seeing how the spectrum change
 
 ##### Bilateral coordination (Multi Channel mode, TRAP and MCON)
 
-**LRcorr and LRlag**
+**LRcorr**
 
-- *How:* the raw left and right traces over the plateau are filtered with the same cutoff, then correlated (LRcorr) and cross-correlated (LRlag, in samples).
-- *Why:* quantifies how coupled the two limbs' force fluctuations are. High coupling suggests shared neural drive across limbs, and lag shows timing offsets between them. Useful for asymmetries (for example after stroke) and for bilateral versus unilateral comparisons.
+- *How:* the raw left and right traces over the plateau are filtered with the same cutoff, then correlated (LRcorr).
+- *Why:* quantifies how coupled the two limbs' force fluctuations are. High coupling suggests shared neural drive across limbs. Useful for asymmetries (for example after stroke) and for bilateral versus unilateral comparisons.
 
 ##### MVC
 

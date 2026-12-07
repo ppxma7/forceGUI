@@ -181,8 +181,8 @@ if ~isempty(extra)
     Lf = lpbutter(L, cutoff, fs);
     Rf = lpbutter(R, cutoff, fs);
 
-    % Cross-correlation
-    [xc, lags] = xcorr(Lf, Rf);
+    % Cross-correlation of the mean-removed traces (removes the zero-lag bias)
+    [xc, lags] = xcorr(Lf - mean(Lf), Rf - mean(Rf));
     [~, iMax]  = max(abs(xc));
 
     metrics.LRlag  = lags(iMax);

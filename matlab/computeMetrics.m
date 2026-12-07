@@ -4,8 +4,10 @@ if nargin<3
     extra = [];
 end
 
-% Cross-correlation lag
-[cross_corr, lags] = xcorr(targetwave, forcewave);
+% Cross-correlation lag, on mean-removed signals. Without removing the
+% mean, the mean x mean term adds a triangle peaking at zero lag that
+% swamps the real lag whenever there is a force offset.
+[cross_corr, lags] = xcorr(targetwave - mean(targetwave), forcewave - mean(forcewave));
 [~, max_index] = max(abs(cross_corr));
 metrics.lag = lags(max_index);
 
@@ -40,8 +42,8 @@ if ~isempty(extra)
     Lf = lpbutter(L, cutoff, fs);
     Rf = lpbutter(R, cutoff, fs);
 
-    % Cross-correlation
-    [xc, lags] = xcorr(Lf, Rf);
+    % Cross-correlation of the mean-removed traces (removes the zero-lag bias)
+    [xc, lags] = xcorr(Lf - mean(Lf), Rf - mean(Rf));
     [~, iMax]  = max(abs(xc));
 
     metrics.LRlag  = lags(iMax);

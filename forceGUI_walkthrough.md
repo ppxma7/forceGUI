@@ -311,7 +311,7 @@ Press **Compute Metrics**. If results are already in the table you must press **
 
 **Custom CoV windows:** the **CoV win** field takes a list of window lengths in seconds, e.g. `5 2` (the default if blank) or `10 3`. Column names follow the length (`CoV10s`, `Mean10s`, `STD10s`). `WorstCoV…` and `CoVratio…` columns follow the same naming (e.g. `WorstCoV10s`, `CoVratio10s`). A window longer than the plateau gives NaN. In MATLAB use whole numbers: a fractional window such as `2.5` produces an invalid field name and an error. The Python version accepts fractions.
 
-**Spectral bands** (also computed for TRAP): the plateau is taken from the unfiltered force (before the Cut off filter, which would remove most of the 15–30 Hz band), low-passed at 35 Hz, then Welch's method (1 s Hann window, 50% overlap) gives:
+**Spectral bands** (also computed for TRAP): the plateau is taken from the unfiltered force (before the Cut off filter, which would remove most of the 15–30 Hz band), low-passed at 35 Hz, mean-removed, then Welch's method (1 s Hann window, 50% overlap) gives:
 
 | Band   | Range    |
 | ------ | -------- |
@@ -337,7 +337,7 @@ A figure shows each ramp, its fit, and the residuals (titled with the normalised
 
 | Column    | Meaning                                                                                                                                       |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Lag`     | Lag of peak cross-correlation between target and force, **in samples** (divide by fs for seconds). Check the sign convention on your own data |
+| `Lag`     | Lag of peak cross-correlation between the mean-removed target and force, **in samples** (divide by fs for seconds). Check the sign convention on your own data |
 | `Corr`    | Pearson correlation between force and target                                                                                                  |
 | `AUC`     | Area under the absolute error curve (trapezoidal integral of \|force − target\|)                                                              |
 | `NormAUC` | `AUC` divided by the number of samples                                                                                                        |
@@ -346,7 +346,6 @@ A figure shows each ramp, its fit, and the residuals (titled with the normalised
 
 When Mode is *Multi Channel*, the raw left and right traces over the plateau are filtered (same cutoff) and compared:
 
-- `LRlag`: lag at peak cross-correlation between left and right (samples)
 - `LRcorr`: correlation between left and right
 
 ### 9.5 MVC
@@ -421,7 +420,7 @@ uv run forcegui-combine --mode TRAP path/to/results_folder
 
 Both read every `*_forceresults*.csv`, keep only the columns expected for that mode (`modeCols` in MATLAB, `MODE_COLUMNS` in `forcegui/combine_results.py`), and write `combined_<mode>_<timestamp>.csv` to the same folder.
 
-Files missing any expected column are **skipped and listed** at the end. Extra columns (for example the PSD band columns) are dropped, so edit the column list if you want them. The `MCON` list includes `LRlag`/`LRcorr`, so single-channel MCON exports will be skipped. The `TRAP` list includes `WorstCoV5s`, `WorstCoV2s`, `CoVratio5s` and `CoVratio2s`, so exports made before these metrics were added, or with other CoV windows, will be skipped.
+Files missing any expected column are **skipped and listed** at the end. Extra columns (for example the PSD band columns) are dropped, so edit the column list if you want them. The `MCON` list includes the left/right coupling columns, so single-channel MCON exports will be skipped. The `TRAP` list includes `WorstCoV5s`, `WorstCoV2s`, `CoVratio5s` and `CoVratio2s`, so exports made before these metrics were added, or with other CoV windows, will be skipped.
 
 ---
 
@@ -453,7 +452,7 @@ The steps are the same in both versions; start the app with `uv run forcegui` (P
 **B. Bilateral TRAP with left/right coupling**
 
 1. Analysis = `TRAP`, Rig = `Knee` (type L/R scales if needed), Mode = `Multi Channel`, Channel = `Bilateral`.
-2. Load → Filter → Select Segment → Compute. The table includes `LRlag` and `LRcorr`. Switch Channel to Left or Right to get per-limb metrics from the same segments.
+2. Load → Filter → Select Segment → Compute. The table includes `LRcorr`. Switch Channel to Left or Right to get per-limb metrics from the same segments.
 
 **C. Bilateral MVC**
 
