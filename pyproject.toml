@@ -20,6 +20,7 @@ Repository = "https://github.com/ppxma7/forceGUI"
 [project.scripts]
 forcegui = "forcegui.app:main"
 forcegui-combine = "forcegui.combine_results:main"
+forcegui-convert = "forcegui.convert_to_mat:main"
 
 [dependency-groups]
 dev = ["pytest>=8"]

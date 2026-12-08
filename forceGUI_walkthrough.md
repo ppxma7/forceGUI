@@ -133,13 +133,13 @@ Time is plotted in seconds. If the file has a `Time` variable it is zeroed to st
 
 ### 4.0 Recommended file formats (start here)
 
-The loaders accept many legacy layouts (described in 4.1 onwards). Both versions read the same files, so you don't need to convert anything to use the Python version. (The examples below are MATLAB code for saving a file.) For **new recordings, save your `.mat` in one of the formats below**. There is no single layout that works for every Mode, because the Mode dropdown decides which variables are read, but every format follows the same rules:
+The loaders accept many legacy layouts (described in 4.1 onwards). Both versions read the same files, so you don't need to convert anything to use the Python version. (The examples below are MATLAB code for saving a file. If your recording is a CSV or text file, see §4.6.) For **new recordings, save your `.mat` in one of the formats below**. There is no single layout that works for every Mode, because the Mode dropdown decides which variables are read, but every format follows the same rules:
 
 **Rules for all files**
 
 - Variables sit at the top level of the `.mat` (v7 or v7.3 both work). Anything extra is ignored.
-- **Variable names:** every loader looks for the same common names, defined in one place, `forceAliases.m` / `forcegui/force_aliases.py`. Force = `Force`, `FORCE`, `force`, `Torque`, `torque`, `F`, `ref_signal`. Target = `Target`, `target`, `TARGET`, `requested`, `Desired`. Sampling rate = `SamplingFrequency`, `fs`, `Fs`, `fsamp`, `SampleRate`. If your variable has a different name (e.g. `myforce`), rename it or add the name to that file (edit the one for the version you run). The same names apply to every Mode and Rig.
-- **Sampling rate:** if no rate variable is found, the app assumes 2000 Hz (2048 Hz for the Derby Chair).
+- **Variable names:** every loader looks for the same common names, defined in one place, `forceAliases.m` / `forcegui/force_aliases.py`. Force = `Force`, `FORCE`, `force`, `Torque`, `torque`, `F`, `ref_signal`. Target = `Target`, `target`, `TARGET`, `requested`, `Desired`. Sampling rate = `SamplingFrequency`, `fs`, `Fs`, `fsamp`, `SampleRate`. If your variable has a different name (e.g. `myforce`), rename it or add the name to that file (edit the one for the version you run). The force names apply to Single Channel and Multi Channel files; MVC, Dual Channel and TRAP_multi expect the specific layouts described below.
+- **Sampling rate:** if no rate variable is found, the app assumes 2000 Hz (2048 Hz for the Derby Chair). Dual Channel files must use `SamplingFrequency`.
 - `Time` is optional. If absent, the time axis is built from the sampling frequency.
 - Force should be the **raw** signal in the units your Rig calibration expects (see §6). Use Rig = `None` if it's already in Newtons.
 - `Target` is optional. It is min–max rescaled to the force range (single channel), or multiplied by `mvc_value` (multi channel).
@@ -226,7 +226,45 @@ Two diagnostic figures open (all contractions overlaid, and the whole filtered t
 
 ### 4.5 MVC (maximum voluntary contraction)
 
-Handled by `template_mvc.m` / `template_mvc()`. Reads `ForceL` and `ForceR` (plus `ForceBi`, or L + R if absent). Legacy files may instead have `signal_mvc.auxiliary` (row 1 = bilateral, 2 = left, 3 = right; a single-row file is used for all three) or a single `Force` channel, used for all three. The sampling rate comes from `fsamp` or `signal_mvc.fsamp`, otherwise 2000 Hz.
+Handled by `template_mvc.m` / `template_mvc()`. Reads `ForceL` and `ForceR` (plus `ForceBi`, or L + R if absent). Legacy files may instead have `signal_mvc.auxiliary` (row 1 = bilateral, 2 = left, 3 = right; a single-row file is used for all three) or a single `Force` channel, used for all three. The sampling rate comes from `fsamp`, then `signal_mvc.fsamp`, then any of the other names in the aliases file (§4.0), otherwise 2000 Hz.
+
+### 4.6 Converting CSV or text files to `.mat`
+
+forceGUI loads `.mat` files only. For a recording saved as text (comma, tab, semicolon or space separated), a standalone Python tool (not part of the GUI) makes a `.mat` for Single Channel or Multi Channel analysis, including MVC. It needs uv (§1A) but no MATLAB, and the file it writes opens in either version.
+
+```
+# single channel
+uv run forcegui-convert recording.csv --force Force --target Target --fs 2000
+
+# multi channel (Left and Right)
+uv run forcegui-convert recording.csv --left L --right R --target Target --fs 2000
+```
+
+| Option | Meaning |
+| --- | --- |
+| `--force` | Single channel: force column, as its name in the header line or its number counting from 1 |
+| `--left`, `--right` | Multi channel: the two force columns (use instead of `--force`) |
+| `--bilateral` | Multi channel: bilateral column (default: Left + Right) |
+| `--fs` | Sampling frequency in Hz (required; it is not guessed from a time column) |
+| `--target` | Target column (needed for MCON and for Multi Channel mode) |
+| `--mvc` | Multi channel: MVC value, in the same units as force. Use it only if the target is a fraction of MVC |
+| `--skip-rows N` | Ignore N lines of notes at the top of the file |
+| `--output` | Output file (default: the input name with `.mat`, in the same folder) |
+| `--overwrite` | Replace an existing output file (otherwise the tool stops) |
+
+A single-channel file holds `Force` and `Target` (if given), in format A (§4.0). A multi-channel file holds `ForceL`, `ForceR` and `ForceBi` (format C, for MVC) and, if there is a target, `Force` (3 × samples) and `Target` (format B), so one file works for both. Without `--mvc`, Multi Channel mode min–max rescales the target to each channel. Both kinds hold the sampling rate as `SamplingFrequency` and `fsamp`.
+
+Values are copied as they are, so choose the Rig to match their units (§6). Any other columns, including time, are left out.
+
+Limits: the Dual Channel and TRAP_multi layouts are not supported, decimals must use a point (`1.5`, not `1,5`), and Excel `.xlsx` files must be saved as CSV first.
+
+**From your own Python script**, `scipy.io.savemat` does the same job:
+
+```python
+from scipy.io import savemat
+
+savemat("P01_TRAP.mat", {"Force": force, "SamplingFrequency": 2000.0})
+```
 
 ---
 
@@ -536,6 +574,7 @@ Two things to watch if you are used to MATLAB:
 | Pop-up figures                | `plotBandsTFS.m` and inside the functions above                                                                                           | `figures.py`                  |
 | Results and CSV               | `buildTRAPResultsStruct.m`, `buildResultsStruct.m`, `buildRampResultsStruct.m`                                                            | `results.py`                  |
 | Combine CSVs                  | `combineMatFileResults.m`                                                                                                                 | `combine_results.py`          |
+| Convert text files to `.mat`  | (none)                                                                                                                                    | `convert_to_mat.py`           |
 | MATLAB-matching helpers       | (built into MATLAB)                                                                                                                       | `matlab_compat.py`            |
 
 Older MATLAB functions that the app no longer uses are kept in `matlab/legacy/`. The example data are in `data/`, the tests in `tests/` and the documentation website in `docs/`.

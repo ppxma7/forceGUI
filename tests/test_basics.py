@@ -174,3 +174,23 @@ def test_tracking_lag_not_biased_by_mean_force():
             lag = compute_metrics(force, target)["lag"]
             # xcorr(target, force): force lagging behind target gives a negative lag
             assert abs(lag + true_lag) <= 5, (mean_force, true_lag, lag)
+
+
+def test_mvc_sampling_frequency_names(tmp_path):
+    # MVC used to read only fsamp, and silently assumed 2000 Hz otherwise
+    from forcegui.loading import load_data_generic
+    from forcegui.templates import template_mvc
+    path = str(tmp_path / "mvc.mat")
+    force = {"ForceL": np.arange(5.0), "ForceR": np.arange(5.0)}
+    cases = [
+        ({"fsamp": 2048.0}, 2048),
+        ({"SamplingFrequency": 2048.0}, 2048),
+        ({"fs": 1000.0}, 1000),
+        ({"fsamp": 2048.0, "SamplingFrequency": 1000.0}, 2048),   # fsamp comes first
+        ({"signal_mvc": {"fsamp": 2048.0}, "fs": 1000.0}, 2048),
+        ({}, 2000),
+    ]
+    for rate_variables, expected in cases:
+        save_mat(path, {**force, **rate_variables})
+        data = load_data_generic(path, template_mvc())
+        assert data["fs"] == expected, rate_variables

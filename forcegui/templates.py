@@ -662,13 +662,13 @@ def extract_mvc(S):
     else:
         raise ValueError("extractMVC: Cannot find force channels")
 
-    # Sampling frequency
+    # Sampling frequency: fsamp, then signal_mvc.fsamp, then any accepted name
     if "fsamp" in S:
         fs = S["fsamp"]
     elif has_signal_mvc and "fsamp" in S["signal_mvc"]:
         fs = S["signal_mvc"]["fsamp"]
     else:
-        fs = 2000.0
+        fs = pick_field(S, force_aliases()["fs"], 2000.0)
 
     data["fs"] = fs
     data["Target"] = empty_signal()

@@ -61,13 +61,14 @@ else
     error('extractMVC: Cannot find force channels');
 end
 
-% Sampling frequency
+% Sampling frequency: fsamp, then signal_mvc.fsamp, then any accepted name
 if isfield(S,'fsamp')
     fs = S.fsamp;
 elseif isfield(S,'signal_mvc') && isfield(S.signal_mvc,'fsamp')
     fs = S.signal_mvc.fsamp;
 else
-    fs = 2000;
+    A = forceAliases();
+    fs = pickField(S, A.fs, 2000);
 end
 
 dataStruct.fs = fs;
