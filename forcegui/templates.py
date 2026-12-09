@@ -154,11 +154,13 @@ def extract_single(S):
                 if n_columns >= 4:
                     data["Target"] = block[:, 3]
             else:
-                # likely column numbers in old exports (MATLAB columns 65-68)
-                data["Force"] = block[:, 64]
-                data["Acq"] = block[:, 65]
-                data["Perf"] = block[:, 66]
-                data["Target"] = block[:, 67]
+                # Plain-matrix layout (e.g. Derby Chair OTB export, 75 cols).
+                # MATLAB columns: 66 = force, 73 = acquired, 74 = performed,
+                # 75 = requested
+                data["Force"] = block[:, 65]
+                data["Acq"] = block[:, 72]
+                data["Perf"] = block[:, 73]
+                data["Target"] = block[:, 74]
 
         elif n_columns == 2:
             data["Force"] = block[:, 0]

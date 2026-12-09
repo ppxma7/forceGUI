@@ -45,13 +45,25 @@ end
 
 function dataStruct = extractSingle(S)
 
-% --- CASE 1: S.Data exists (MCON or legacy TRAP) ---
-if isfield(S,'Data') && size(S.Data{1},2) > 2
+% Data can be a 1x1 cell (legacy) or a plain numeric matrix (OTB export)
+nDataCols = 0;
+if isfield(S,'Data')
+    if iscell(S.Data)
+        nDataCols = size(S.Data{1},2);
+    else
+        nDataCols = size(S.Data,2);
+    end
+end
 
-    likelyForce  = 65;
-    likelyAcq    = 66;
-    likelyPerf   = 67;
-    likelyTarget = 68;
+% --- CASE 1: S.Data exists (MCON or legacy TRAP) ---
+if isfield(S,'Data') && nDataCols > 2
+
+    % Plain-matrix layout (e.g. Derby Chair OTB export, 75 cols):
+    % 66 = force, 73 = acquired, 74 = performed, 75 = requested
+    likelyForce  = 66;
+    likelyAcq    = 73;
+    likelyPerf   = 74;
+    likelyTarget = 75;
 
     if iscell(S.Data)
         block = S.Data{1};
@@ -67,7 +79,7 @@ if isfield(S,'Data') && size(S.Data{1},2) > 2
         dataStruct.Target = S.Data(:,likelyTarget);
     end
 
-elseif isfield(S,'Data') && size(S.Data{1},2) == 2
+elseif isfield(S,'Data') && nDataCols == 2
     if iscell(S.Data)
         block = S.Data{1};
     else
@@ -76,7 +88,7 @@ elseif isfield(S,'Data') && size(S.Data{1},2) == 2
     dataStruct.Force  = block(:,1);
     dataStruct.Target    = block(:,2);
 
-elseif isfield(S,'Data') && size(S.Data{1},2) == 1
+elseif isfield(S,'Data') && nDataCols == 1
 
     if iscell(S.Data)
         block = S.Data{1};
