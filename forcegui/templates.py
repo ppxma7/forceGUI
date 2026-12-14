@@ -239,12 +239,38 @@ def template_derby():
 
 
 def extract_derby_force(S):
-    """Old Derby Chair exports: force is column 66 of the Data block, or S.FORCE."""
+    """Old Derby Chair exports: force is column 66 of the Data block. If the
+    block has fewer columns, use the first channel whose Description contains
+    'AUX'. Files without Data use S.FORCE.
+    (MATLAB: extractDerbyForce in template_derby.m)"""
     likely_channel = 66   # MATLAB column number (1-based)
+
+    # First channel described as AUX (0-based column index), if any
+    descriptions = S.get("Description", [])
+    if isinstance(descriptions, str):   # a single description loads as one string
+        descriptions = [descriptions]
+    backup_channel = None
+    for k, text in enumerate(descriptions):
+        if "AUX" in str(text):
+            backup_channel = k
+            break
+
     if "Data" in S:
         block = as_column_matrix(first_cell(S["Data"]))
-        return block[:, likely_channel - 1]
-    return np.ravel(S["FORCE"])
+        n_columns = block.shape[1]
+        if n_columns >= likely_channel:
+            return block[:, likely_channel - 1]
+        elif backup_channel is not None and n_columns > backup_channel:
+            return block[:, backup_channel]
+        else:
+            raise ValueError(
+                f"extractDerbyForce: Data has {n_columns} columns; "
+                f"channel {likely_channel} is out of range."
+            )
+    elif "FORCE" in S:
+        return np.ravel(S["FORCE"])
+    else:
+        raise ValueError("extractDerbyForce: Neither Data nor FORCE field exists.")
 
 
 # ===========================================================================

@@ -32,13 +32,30 @@ end
 
 function f = extractDerbyForce(S)
 likelyChannel = 66;
-if isfield(S,'Data')
+backupChannel = [];
+if isfield(S, 'Description')
+    backupChannel = find(contains(S.Description, 'AUX'));
+end
+
+if isfield(S, 'Data')
     if iscell(S.Data)
-        f = S.Data{1}(:,likelyChannel);
+        dataMat = S.Data{1};
     else
-        f = S.Data(:,likelyChannel);
+        dataMat = S.Data;
     end
-else
+
+    if size(dataMat, 2) >= likelyChannel
+        f = dataMat(:, likelyChannel);
+    elseif ~isempty(backupChannel) && size(dataMat, 2) >= backupChannel(1)
+        f = dataMat(:, backupChannel(1));
+    else
+        error('extractDerbyForce:ChannelNotFound', ...
+            'Data has %d columns; channel %d is out of range.', ...
+            size(dataMat, 2), likelyChannel);
+    end
+elseif isfield(S, 'FORCE')
     f = S.FORCE(:);
+else
+    error('extractDerbyForce:MissingField', 'Neither Data nor FORCE field exists.');
 end
 end
