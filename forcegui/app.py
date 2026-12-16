@@ -23,6 +23,7 @@ import subprocess
 import sys
 from datetime import datetime
 
+import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Rectangle
 from matplotlib.widgets import RectangleSelector
@@ -1453,6 +1454,10 @@ class ForceGUI(QWidget):
         self.delete_if_valid("ramp1Line")
         self.delete_if_valid("plateauLine")
         self.delete_if_valid("ramp2Line")
+
+        # Close every pop-up figure window (the main plot is not a pyplot
+        # figure, so it is unaffected)
+        plt.close('all')
 
         # nuclear option
         self.cla(reset=True)

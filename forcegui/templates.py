@@ -38,12 +38,10 @@ def select_template(mode, rig, analysis, redo_flag):
 
     if mode == "Single Channel":
         if rig == "Derby Chair":
-            if analysis == "TRAP":
+            if analysis in ("TRAP", "RAMP"):
                 return template_derby()
             elif analysis == "MCON":
                 return template_single()
-            elif analysis == "RAMP":
-                return template_ramp()
 
         elif analysis == "RAMP":
             return template_ramp()

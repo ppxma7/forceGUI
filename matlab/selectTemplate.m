@@ -22,12 +22,10 @@ end
 if strcmp(mode, 'Single Channel')
 
     if strcmp(rig, 'Derby Chair')
-        if strcmp(analysis, 'TRAP')
+        if strcmp(analysis, 'TRAP') || strcmp(analysis, 'RAMP')
             template = template_derby();
         elseif strcmp(analysis, 'MCON')
             template = template_single();
-        elseif strcmp(analysis, 'RAMP')
-            template = template_ramp();
         end
 
     elseif strcmp(analysis, 'RAMP')
