@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 
 paper/
+interoperator_tests/
 
 
 # Compiled source
