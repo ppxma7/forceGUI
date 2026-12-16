@@ -5,11 +5,11 @@
 clear variables
 close all
 clc
-thisMode = 'TRAP'; % 'MCON', 'TRAP', 'RAMP'
+thisMode = 'MCON'; % 'MCON', 'TRAP', 'RAMP'
 
 %% cols
 modeCols = struct();
-modeCols.MCON = {'Code','Lag','Corr','AUC','NormAUC','LRlag','LRcorr',...
+modeCols.MCON = {'Code','Lag','Corr','AUC','NormAUC',...
     'Up_SD','Up_RMSE','Up_RMSE_Norm','Down_SD','Down_RMSE','Down_RMSE_Norm'};
 modeCols.TRAP = {'Code','SteadyMean','SteadySTD','SteadyCoV','CoV5s','CoV2s',...
     'ScaledCoV','CoVminus1','MeanYank','RMSYank','ApEn','SampEn','DFA57',...

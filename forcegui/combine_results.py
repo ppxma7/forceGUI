@@ -23,7 +23,7 @@ import sys
 from datetime import datetime
 
 MODE_COLUMNS = {
-    "MCON": ["Code", "Lag", "Corr", "AUC", "NormAUC", "LRlag", "LRcorr",
+    "MCON": ["Code", "Lag", "Corr", "AUC", "NormAUC",
              "Up_SD", "Up_RMSE", "Up_RMSE_Norm", "Down_SD", "Down_RMSE", "Down_RMSE_Norm"],
     "TRAP": ["Code", "SteadyMean", "SteadySTD", "SteadyCoV", "CoV5s", "CoV2s",
              "ScaledCoV", "CoVminus1", "MeanYank", "RMSYank", "ApEn", "SampEn", "DFA57",
